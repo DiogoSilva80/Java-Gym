@@ -1,0 +1,9 @@
+# POOGym - Sócios. Linhas começadas por '#' são comentários.
+# INDIVIDUAL;numero;nome;email;anoNascimento
+# EMPRESA;numero;nome;email;nomeEmpresa;nifEmpresa
+INDIVIDUAL;1;João Mendes;joao.mendes@email.pt;2010
+INDIVIDUAL;2;Ana Rita Costa;ana.costa@email.pt;1995
+INDIVIDUAL;3;Manuel Fonseca;manuel.fonseca@email.pt;1958
+EMPRESA;4;Sofia Martins;sofia@critical.pt;Critical Software;504285910
+EMPRESA;5;Pedro Oliveira;pedro@feedzai.pt;Feedzai;508912345
+EMPRESA;6;Carla Santos;carla@uc.pt;Universidade de Coimbra;501617582

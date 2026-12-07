@@ -1,0 +1,13 @@
+# POOGym - Atividades. Linhas começadas por '#' são comentários. Data/hora: dd/mm/aaaa hh:mm
+# GRUPO;codigo;nome;codigoInstrutor;dataHoraInicio;duracaoMinutos;modalidade;capacidadeMaxima
+#   modalidade: YOGA, SPINNING, ZUMBA ou CROSSFIT
+# PT;codigo;nome;codigoInstrutor;dataHoraInicio;duracaoMinutos;nivel
+#   nivel: INICIACAO, INTERMEDIO ou AVANCADO
+GRUPO;1;Yoga Matinal;2;26/10/2026 09:00;60;YOGA;15
+GRUPO;2;Spinning Power;1;26/10/2026 18:30;45;SPINNING;20
+GRUPO;3;Zumba Party;2;27/10/2026 19:00;50;ZUMBA;25
+GRUPO;4;CrossFit WOD;1;28/10/2026 18:00;60;CROSSFIT;12
+PT;5;PT Mobilidade Base;3;26/10/2026 10:30;60;INICIACAO
+PT;6;PT Hipertrofia;3;27/10/2026 11:00;60;INTERMEDIO
+PT;7;PT Condicionamento;1;28/10/2026 15:00;60;INTERMEDIO
+PT;8;PT Alta Performance;3;29/10/2026 17:00;75;AVANCADO

@@ -1,0 +1,5 @@
+# POOGym - Instrutores. Linhas começadas por '#' são comentários.
+# codigo;nome;genero;formacao
+1;Rui Tavares;Masculino;Licenciatura em Desporto, Certificação CrossFit e Spinning
+2;Beatriz Lopes;Feminino;Mestrado em Exercício e Saúde, Instrutora de Yoga e Zumba
+3;Miguel Sousa;Masculino;Cédula PROCAFD, Especialista em Treino de Força e PT
