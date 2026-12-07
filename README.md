@@ -1,75 +1,77 @@
 # POOGym
 
-Aplicação de consola em Java para gerir as inscrições dos sócios de um ginásio em aulas de grupo e sessões de personal training.
+A Java console application for managing gym members' bookings for group classes and personal training sessions.
 
-Projeto da unidade curricular de **Programação Orientada aos Objetos** (2026/2027), Universidade de Coimbra.
+Project for the **Object-Oriented Programming** course (Programação Orientada aos Objetos, 2026/2027), University of Coimbra.
 
-## Funcionalidades
+## Features
 
-- Registo de sócios (individuais e empresa), instrutores e atividades (aulas de grupo e sessões de PT)
-- Criação de marcações com cálculo automático do custo final e do desconto do sócio
-  - Sócio individual: 10% abaixo dos 18 anos, 15% a partir dos 65
-  - Sócio empresa: 20% fixo
-- Controlo da lotação das aulas de grupo e de marcações repetidas
-- Listagens de sócios, instrutores, atividades e marcações (também ordenadas por custo)
-- Estatísticas: resumo de registos, atividade mais popular, valores gastos e poupados por sócio, faturação por categoria e sócio que mais poupou
-- Persistência dos dados em ficheiros de texto e num ficheiro de objetos
+- Register members (individual and corporate), instructors and activities (group classes and personal training sessions)
+- Create bookings, with the final cost and the member's discount calculated automatically
+  - Individual member: 10% under 18, 15% from 65
+  - Corporate member: fixed 20%
+- Group class capacity limits and duplicate booking checks
+- Lists of members, instructors, activities and bookings (bookings can also be sorted by cost)
+- Statistics: record summary, most popular activity, amount spent and saved per member, revenue by category and the member who saved the most
+- Data persistence in text files and an object file
 
-## Requisitos
+## Requirements
 
-- Java 14 ou superior
+- Java 14 or later
 
-## Compilar e executar
+## Build and run
 
-Na pasta do projeto:
+From the project folder:
 
 ```bash
 javac -encoding UTF-8 *.java
 java Main
 ```
 
-Os ficheiros de dados são procurados na pasta onde a aplicação é executada. Para usar outra pasta, indique-a como argumento:
+The data files are read from the folder the application runs in. To use a different folder, pass it as an argument:
 
 ```bash
-java Main caminho/para/os/dados
+java Main path/to/data
 ```
 
-Os dados são carregados ao arrancar e guardados ao sair com a opção **0 - Guardar e sair**.
+Data is loaded at startup and saved on exit with option **0 - Guardar e sair** (save and exit).
 
-## Ficheiros de dados
+> The application's interface and messages are in Portuguese.
 
-| Ficheiro | Conteúdo | Formato |
+## Data files
+
+| File | Contents | Format |
 | --- | --- | --- |
-| `socios.txt` | Sócios | `INDIVIDUAL;numero;nome;email;anoNascimento` ou `EMPRESA;numero;nome;email;nomeEmpresa;nif` |
-| `instrutores.txt` | Instrutores | `codigo;nome;genero;formacao` |
-| `atividades.txt` | Atividades | `GRUPO;codigo;nome;codigoInstrutor;dd/mm/aaaa hh:mm;duracao;MODALIDADE;capacidade` ou `PT;codigo;nome;codigoInstrutor;dd/mm/aaaa hh:mm;duracao;NIVEL` |
-| `marcacoes.obj` | Marcações | Ficheiro de objetos serializados |
+| `socios.txt` | Members | `INDIVIDUAL;numero;nome;email;anoNascimento` or `EMPRESA;numero;nome;email;nomeEmpresa;nif` |
+| `instrutores.txt` | Instructors | `codigo;nome;genero;formacao` |
+| `atividades.txt` | Activities | `GRUPO;codigo;nome;codigoInstrutor;dd/mm/yyyy hh:mm;duracao;MODALIDADE;capacidade` or `PT;codigo;nome;codigoInstrutor;dd/mm/yyyy hh:mm;duracao;NIVEL` |
+| `marcacoes.obj` | Bookings | Serialized Java objects |
 
-Nos ficheiros de texto, as linhas vazias e as que começam por `#` são ignoradas. Uma linha com erros é ignorada com um aviso e, ao guardar, o ficheiro original é copiado para `<nome>.bak`.
+In the text files, blank lines and lines starting with `#` are ignored. A line with errors is skipped with a warning, and on save the original file is copied to `<name>.bak`.
 
-Modalidades: `YOGA`, `SPINNING`, `ZUMBA`, `CROSSFIT`. Níveis de PT: `INICIACAO`, `INTERMEDIO`, `AVANCADO`.
+Class types (`MODALIDADE`): `YOGA`, `SPINNING`, `ZUMBA`, `CROSSFIT`. Training levels (`NIVEL`): `INICIACAO`, `INTERMEDIO`, `AVANCADO`.
 
-O repositório inclui dados de demonstração: 6 sócios, 3 instrutores, 8 atividades e 8 marcações.
+The repository includes demo data: 6 members, 3 instructors, 8 activities and 8 bookings.
 
-## Estrutura
+## Structure
 
-| Classe | Responsabilidade |
+| Class | Responsibility |
 | --- | --- |
-| `Main` | Ponto de entrada: carrega os dados, abre o menu e guarda ao sair |
-| `Menu` | Interface de consola e validação do que o utilizador escreve |
-| `POOGym` | Gestão das coleções e implementação das funcionalidades |
-| `GestorFicheiros` | Leitura e escrita dos ficheiros de texto e de objetos |
-| `Socio` (abstrata), `SocioIndividual`, `SocioEmpresa` | Sócios e respetivos descontos |
-| `Atividade` (abstrata), `AulaGrupo`, `SessaoPT` | Atividades, custos e lotação |
-| `Modalidade`, `NivelPT` | Enumerações com o custo base de cada modalidade e nível |
-| `Instrutor`, `Marcacao`, `ValoresSocio` | Instrutores, marcações e totais por sócio |
-| `RegistoTexto` | Interface dos objetos guardados em texto |
-| `LinhaInvalidaException`, `MarcacaoInvalidaException` | Exceções da aplicação |
-| `Validacao`, `DataHora` | Utilitários de validação e de datas |
+| `Main` | Entry point: loads the data, opens the menu and saves on exit |
+| `Menu` | Console interface and validation of user input |
+| `POOGym` | Manages the collections and implements the features |
+| `GestorFicheiros` | Reads and writes the text files and the object file |
+| `Socio` (abstract), `SocioIndividual`, `SocioEmpresa` | Members and their discounts |
+| `Atividade` (abstract), `AulaGrupo`, `SessaoPT` | Activities, costs and capacity |
+| `Modalidade`, `NivelPT` | Enums holding the base cost of each class type and level |
+| `Instrutor`, `Marcacao`, `ValoresSocio` | Instructors, bookings and per-member totals |
+| `RegistoTexto` | Interface for objects saved as text |
+| `LinhaInvalidaException`, `MarcacaoInvalidaException` | Application exceptions |
+| `Validacao`, `DataHora` | Validation and date utilities |
 
-O diagrama de classes está em `UML_POOGym_Fase2.pdf` e a documentação Javadoc em `Javadoc_POOGym_Fase2.zip`.
+The class diagram is in `UML_POOGym_Fase2.pdf` and the Javadoc documentation in `Javadoc_POOGym_Fase2.zip`.
 
-## Autores
+## Authors
 
 - Diogo Silva (2024199827)
 - Marta Carvalho (2022284145)
